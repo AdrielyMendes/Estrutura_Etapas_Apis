@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 
 export class ContatoRepository {
     #contatos = [];
+    #email = [];
 
     findAll() {
         return this.#contatos;
@@ -9,6 +10,15 @@ export class ContatoRepository {
 
     findById(id) {
         return this.#contatos.find(c => c.id === id);
+    }
+
+    findAll(){
+        return this.#email;
+    }
+
+    findAll(id){
+        return this.#email.find
+        (c => c.id === id);
     }
 
     create(contatoData) {

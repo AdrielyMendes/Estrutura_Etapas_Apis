@@ -44,4 +44,20 @@ export class ContatoController {
         }
         return reply.code(204).send();
     }
+
+    async getEmail(request, reply) {
+        const email = this.contatoService.getAllEmail();
+        return reply.send(email);
+    }
+
+    async getEmail(request, reply) {
+        const { id } = request.params;
+        const email = this.contatoService.getEmailById(id);
+
+        if (!email) {
+            return reply.code(404).send({ message: ' 404 Email não encontrado' });
+        }
+        return reply.send(email);
+    }
+
 }

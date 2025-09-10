@@ -25,4 +25,7 @@ export async function contatoRoutes(fastify, options) {
     fastify.delete('/contatos/:id', (request, reply) =>
         contatoController.deleteContato(request, reply)
     );
+    fastify.get('/contatosEmail/:id', (request, reply) =>
+        contatoController.getEmail(request, reply)
+    );
 }

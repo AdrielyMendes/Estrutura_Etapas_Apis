@@ -30,3 +30,7 @@ Content-Type: application/json
 
 ### Requisição DELETE
 DELETE {{url}}/contatos/1
+
+### Requisição Get
+GET {{{url}}}/ Email
+

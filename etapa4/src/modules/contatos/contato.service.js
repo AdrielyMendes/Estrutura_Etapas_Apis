@@ -13,6 +13,14 @@ export class ContatoService {
         return this.contatoRepository.findById(id);
     }
 
+    getContatoByIdEmail(){
+        return this.contatoRepository.findAll();
+    }
+
+    getContatoByIdEmail(id){
+        return this.contatoRepository.findAll(id);
+    }
+
     createContato(contatoData) {
         // No futuro, regras de negócio como "verificar email duplicado"
         // viveriam aqui, ANTES de chamar o repositório.
@@ -26,4 +34,5 @@ export class ContatoService {
     deleteContato(id) {
         return this.contatoRepository.remove(id);
     }
+
 }
