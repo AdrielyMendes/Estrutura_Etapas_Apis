@@ -1,29 +1,34 @@
-# etapa4
-Vertical Slice Architecture (Arquitetura Modular)
+# Etapa 5
+
+A Base de Tudo - Comunicação com o Banco via SQL Puro
+
 ### Problema
-À medida que a aplicação cresce (Contatos, Usuários, Produtos…), pastas horizontais (controllers, services, repositories) ficam lotadas e difíceis de navegar.
-Difícil manter, entender e desenvolver novas funcionalidades sem se perder.
+
+Os dados viviam em memória temporária (array). Ao reiniciar o servidor, os dados desapareciam.
+Necessidade de persistência permanente e segura.
 
 ### Solução
 
-Reorganizar o projeto em módulos por funcionalidade (feature).
-Cada módulo contém controller, service, repository e rotas da funcionalidade.
-O servidor (server.js) apenas registra os módulos.
+Conectar a API a um banco PostgreSQL na nuvem e refatorar o `Repository` para executar **CRUD** com SQL puro usando queries parametrizadas.
 
 ### Conceito
 
-Vertical Slice Architecture: agrupa tudo que uma funcionalidade precisa em uma pasta vertical.
-Contrário à arquitetura em camadas (Layered Architecture), que organiza o código pelo papel técnico.
-Cada módulo é autônomo e independente.
+* **PostgreSQL:** Banco relacional robusto e confiável.
+* **SQL (Structured Query Language):** Linguagem padrão para manipular bancos relacionais.
+* **Connection String:** URL para conectar a aplicação ao banco.
+* **Driver (node-postgres):** Tradutor entre Node.js e PostgreSQL.
+* **SQL Injection & Queries Parametrizadas:** Segurança ao separar dados de comandos SQL.
 
 ### Benefícios
-Foco total na feature: toda a lógica de uma funcionalidade está em um único lugar.
-Manutenção simplificada: bugs ou melhorias são localizados rapidamente.
-Desenvolvimento paralelo: equipes podem trabalhar em módulos diferentes sem conflito.
-Escalabilidade plug-and-play: adicionar ou remover módulos é fácil e seguro.
-Código mais seguro: isola responsabilidades e previne dependências indevidas entre módulos.
+
+* Persistência real: dados sobrevivem a reinícios do servidor.
+* Código organizado: `Repository` centraliza operações com o banco.
+* Segurança: evita SQL Injection usando queries parametrizadas.
+* Reutilização: conexão com o banco é compartilhada entre módulos.
+* Clareza: controllers e services continuam limpos e desacoplados.
 
 ### Resumo
-Antes: código organizado por camadas horizontais (controllers, services, repositories).
-Agora: código organizado por funcionalidade (vertical).
-impacto: aumenta clareza, produtividade, testabilidade, manutenção e escalabilidade.
+
+Antes: dados em memória volátil, sem persistência.
+Agora: SQL puro com queries parametrizadas, banco PostgreSQL na nuvem, dados persistentes e seguros.
+Impacto: aumenta confiabilidade, segurança, manutenção e escalabilidade da aplicação.

@@ -1,0 +1,24 @@
+{
+  "name": "etapa6",
+  "version": "1.0.0",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node ./src/server.js",
+    "dev": "node --watch ./src/server.js ",
+    "drizzle:generate": "node -e \"const fs = require('fs'); const dir = './drizzle'; if(!fs.existsSync(dir)){ fs.mkdirSync(dir, { recursive: true }); }\" && npx drizzle-kit generate"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "dotenv": "^17.2.2",
+    "drizzle-orm": "^0.44.5",
+    "fastify": "^5.6.0",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.4"
+  }
+}
