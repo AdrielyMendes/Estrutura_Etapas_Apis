@@ -8,6 +8,20 @@
       "when": 1758659041981,
       "tag": "0000_faulty_scrambler",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1758724146433,
+      "tag": "0001_violet_chimera",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1758724333798,
+      "tag": "0002_wild_bloodscream",
+      "breakpoints": true
     }
   ]
 }
